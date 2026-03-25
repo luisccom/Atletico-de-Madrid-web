@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseñador Atlético de Madrid - Creador de Equipaciones</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <img class="logo-image" src="CATALUFOS.png" alt="Logo">
+  <div class="header-content">
+    <h1 class="app-title">¡Edita tu camiseta del Atleti!</h1>
+    <p class="app-subtitle">Personaliza tu equipación</p>
+  </div>
+</header>
+
+<button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="main-container">
+
+  <!-- Panel izquierdo -->
+  <aside class="control-panel" id="controlPanel">
+    <button class="menu-close" onclick="toggleMenu()">✕</button>
+
+    <section class="equipment-section card">
+      <h2>Equipaciones</h2>
+      <div class="equipment-buttons">
+        <button class="equipment-btn" data-equipment="primera" onclick="selectEquipment('primera')"><span class="btn-label">Primera</span></button>
+        <button class="equipment-btn" data-equipment="segunda" onclick="selectEquipment('segunda')"><span class="btn-label">Segunda</span></button>
+        <button class="equipment-btn" data-equipment="tercera" onclick="selectEquipment('tercera')"><span class="btn-label">Tercera</span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Nombre del Diseño</h3>
+      <div class="form-group">
+        <input id="designName" placeholder="Ej: Mi primer diseño" type="text" class="input-field">
+      </div>
+    </section>
+
+    <!-- ACORDEÓN: Camiseta -->
+    <section class="card accordion-section">
+      <h3 class="accordion-header" onclick="toggleAccordion('shirtsettings')">
+        <span class="accordion-icon">▶</span> Camiseta
+      </h3>
+      <div id="shirtsettings" class="accordion-content hidden">
+        <div class="form-group">
+          <label>Color principal</label>
+          <input type="color" id="mainColor" value="#87CEEB" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group">
+          <label>Color del cuello</label>
+          <input type="color" id="collarColor" value="#000000" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group">
+          <label>Tipo de manga</label>
+          <select id="sleeveType" onchange="applyDesign()" class="input-field">
+            <option value="short">Manga corta</option>
+            <option value="long">Manga larga</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Color de mangas</label>
+          <input type="color" id="sleeveColor" value="#000000" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group">
+          <label>Color de ribete/dobladillos</label>
+          <input type="color" id="accentColor" value="#87CEEB" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+      </div>
+    </section>
+
+    <!-- ACORDEÓN: Franjas -->
+    <section class="card accordion-section">
+      <h3 class="accordion-header" onclick="toggleAccordion('stripesettings')">
+        <span class="accordion-icon">▶</span> Franjas
+      </h3>
+      <div id="stripesettings" class="accordion-content hidden">
+        <div class="form-group">
+          <label>Estilo de franja</label>
+          <select id="stripeStyle" onchange="applyDesign()" class="input-field">
+            <option value="none">Sin franjas</option>
+            <option value="vertical">Verticales</option>
+            <option value="diagonal">Diagonales</option>
+          </select>
+        </div>
+        <div class="form-group" id="stripeColorGroup">
+          <label>Color de franja</label>
+          <input type="color" id="stripeColor" value="#ffffff" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group" id="stripeCountGroup">
+          <label>Número de franjas: <span id="stripeCountValue">3</span></label>
+          <input type="range" id="stripeCount" min="1" max="10" value="3" onchange="applyDesign()" oninput="updateStripeCount()" class="slider">
+        </div>
+        <div class="form-group" id="stripeWidthGroup">
+          <label>Anchura de franjas: <span id="stripeWidthValue">20</span>%</label>
+          <input type="range" id="stripeWidth" min="5" max="50" value="20" onchange="applyDesign()" oninput="updateStripeWidth()" class="slider">
+        </div>
+        <div class="form-group" id="stripeLengthGroup" style="display:none;">
+          <label>Largo de franja: <span id="stripeLengthValue">100</span>%</label>
+          <input type="range" id="stripeLength" min="30" max="150" value="100" onchange="applyDesign()" oninput="updateStripeLength()" class="slider">
+        </div>
+      </div>
+    </section>
+
+    <!-- ACORDEÓN: Patrocinadores -->
+    <section class="card accordion-section">
+      <h3 class="accordion-header" onclick="toggleAccordion('sponsorsettings')">
+        <span class="accordion-icon">▶</span> Patrocinadores
+      </h3>
+      <div id="sponsorsettings" class="accordion-content hidden">
+        <div class="form-group">
+          <label>Patrocinador frontal</label>
+          <select id="frontSponsor" onchange="applyDesign()" class="input-field">
+            <option value="none">Sin patrocinador</option>
+            <option value="riyadh">Riyadh Air</option>
+            <option value="plus500">Plus500</option>
+            <option value="azerbaijan">Azerbaijan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tamaño del patrocinador: <span id="sponsorSizeValue">100</span>%</label>
+          <input type="range" id="sponsorSize" min="50" max="300" value="100" onchange="applyDesign()" oninput="updateSponsorSize()" class="slider">
+        </div>
+      </div>
+    </section>
+
+    <!-- ACORDEÓN: Jugador -->
+    <section class="card accordion-section">
+      <h3 class="accordion-header" onclick="toggleAccordion('playersettings')">
+        <span class="accordion-icon">▶</span> Jugador
+      </h3>
+      <div id="playersettings" class="accordion-content hidden">
+        <div class="form-group">
+          <label>Nombre del jugador</label>
+          <input id="playerName" placeholder="Ej: García" type="text" maxlength="18" class="input-field" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group">
+          <label>Tamaño del nombre: <span id="playerNameWidthValue">100</span>%</label>
+          <input type="range" id="playerNameWidth" min="50" max="200" value="100" onchange="applyDesign()" oninput="updatePlayerNameWidth()" class="slider">
+        </div>
+        <div class="form-group">
+          <label>Número de dorsal</label>
+          <input id="playerNumber" placeholder="Ej: 7" type="number" min="1" max="99" class="input-field" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+        <div class="form-group">
+          <label>Color del texto</label>
+          <input type="color" id="textColor" value="#ffffff" onchange="applyDesign()" oninput="applyDesign()">
+        </div>
+      </div>
+    </section>
+
+    <!-- ACORDEÓN: Vista 360º -->
+    <section class="card accordion-section">
+      <h3 class="accordion-header" onclick="toggleAccordion('viewsettings')">
+        <span class="accordion-icon">▶</span> Vista 360º
+      </h3>
+      <div id="viewsettings" class="accordion-content hidden">
+        <div class="form-group">
+          <div class="rotation-controls">
+            <button class="btn-small" onclick="rotateShirt('left')">← Girar</button>
+            <button class="btn-small" onclick="resetRotation()">Centro</button>
+            <button class="btn-small" onclick="rotateShirt('right')">Girar →</button>
+          </div>
+          <p class="rotation-info">Arrastra sobre la camiseta para girar</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions-section">
+      <button class="btn btn-primary" onclick="saveDesign()">💾 Guardar Diseño</button>
+      <button class="btn btn-secondary" onclick="createNewDesign()">✨ Nuevo Diseño</button>
+      <button class="btn btn-outline" onclick="resetDesign()">🔄 Resetear</button>
+    </section>
+  </aside>
+
+  <!-- Vista previa central -->
+  <main class="preview-section">
+    <div class="shirt-showcase card">
+      <h2>AUPA ATLETI</h2>
+      <div class="shirt-container" id="shirtContainer">
+        <div class="shirt-3d-wrapper" id="shirt3DWrapper">
+          <div class="shirt" id="shirt">
+
+            <!-- FRENTE -->
+            <div class="shirt-front">
+              <!-- Mangas cortas/largas -->
+              <div class="sleeves-container short" id="sleevesContainer">
+                <div class="sleeve left" id="sleeveLeft">
+                  <div class="sleeve-cuff"></div>
+                </div>
+                <div class="sleeve right" id="sleeveRight">
+                  <div class="sleeve-cuff"></div>
+                </div>
+              </div>
+              <!-- Cuerpo -->
+              <div class="shirt-body">
+                <!-- Sombras axila -->
+                <div class="axil-shadow left"></div>
+                <div class="axil-shadow right"></div>
+                <!-- Franjas -->
+                <div class="stripes-container" id="stripesContainer"></div>
+                <!-- Escudo -->
+                <div class="badge-container" id="badgeContainer">
+                  <img src="Nike.png" alt="Nike" class="badge-image" id="badgeImage">
+                </div>
+                <!-- Nike -->
+                <div class="nike-container" id="nikeContainer">
+                  <img src="Atletico_Madrid.png" alt="Atlético de Madrid" class="nike-image" id="nikeImage">
+                </div>
+                <!-- Patrocinador frontal -->
+                <div class="sponsor-container-front" id="sponsorContainerFront">
+                  <div class="sponsor-text-front" id="sponsorTextFront"></div>
+                  <img id="sponsorImageFront" class="sponsor-image-front" style="display:none;" alt="Patrocinador">
+                </div>
+                <!-- Textura -->
+                <div class="fabric-texture"></div>
+              </div>
+              <!-- Cuello en V con solapas -->
+              <div class="collar" id="collar">
+                <div class="collar-flap left"></div>
+                <div class="collar-flap right"></div>
+              </div>
+              <!-- Dobladillo inferior -->
+              <div class="shirt-hem"></div>
+            </div>
+
+            <!-- ESPALDA -->
+            <div class="shirt-back">
+              <div class="sleeves-container short" id="sleevesContainerBack">
+                <div class="sleeve left" id="sleeveLeftBack">
+                  <div class="sleeve-cuff"></div>
+                </div>
+                <div class="sleeve right" id="sleeveRightBack">
+                  <div class="sleeve-cuff"></div>
+                </div>
+              </div>
+              <div class="shirt-body">
+                <div class="axil-shadow left"></div>
+                <div class="axil-shadow right"></div>
+                <div class="stripes-container" id="stripesContainerBack"></div>
+                <!-- Nombre y número -->
+                <div class="player-info-back">
+                  <div class="player-name-back" id="playerNameBackDisplay">NOMBRE</div>
+                  <div class="player-number-back" id="playerNumberBackDisplay">7</div>
+                </div>
+                <!-- Patrocinador trasero -->
+                <div class="sponsor-container-back" id="sponsorContainerBack">
+                  <div class="sponsor-text-back" id="sponsorTextBack"></div>
+                  <img id="sponsorImageBack" class="sponsor-image-back" style="display:none;" alt="Patrocinador">
+                </div>
+                <div class="fabric-texture"></div>
+              </div>
+              <!-- Cuello trasero -->
+              <div class="collar collar-back" id="collarBack"></div>
+              <div class="shirt-hem"></div>
+            </div>
+
+          </div><!-- /.shirt -->
+        </div><!-- /.shirt-3d-wrapper -->
+      </div><!-- /.shirt-container -->
+    </div>
+  </main>
+
+  <!-- Panel derecho -->
+  <aside class="saved-designs-panel">
+    <section class="card">
+      <div class="forza-header">
+        <img src="HIJO.png" alt="Hijo" class="forza-decoration">
+        <h2>FORZA ATLETI</h2>
+      </div>
+      <div id="designList" class="design-gallery"></div>
+      <div class="panel-decoration">
+        <img src="LIGA 2014.png" alt="Liga 2014" class="decoration-img">
+      </div>
+    </section>
+  </aside>
+
+</div>
+
+<!-- Elementos decorativos de fondo -->
+<div class="decoration-top-left">
+  <img src="PLAYA.png" alt="Playa" class="decoration-img">
+</div>
+<div class="decoration-bottom-left">
+  <img src="KOKE.png" alt="Koke" class="decoration-img">
+</div>
+<div class="decoration-bottom-right">
+  <img src="FALCAO.png" alt="Falcao" class="decoration-img decoration-img-large">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

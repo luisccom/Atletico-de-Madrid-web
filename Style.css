@@ -1,0 +1,894 @@
+/* ===== VARIABLES Y RESET ===== */
+:root {
+  --primary-color: #667eea;
+  --primary-dark: #5568d3;
+  --secondary-color: #48bb78;
+  --danger-color: #f56565;
+  --bg-light: #f7fafc;
+  --bg-white: #ffffff;
+  --text-dark: #2d3748;
+  --text-light: #718096;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Camiseta ── */
+  --shirt-main: #87CEEB;
+  --shirt-sleeve: #000000;
+  --shirt-collar: #000000;
+  --shirt-accent: #87CEEB;   /* ribetes / dobladillos */
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(90deg, #c8102e 0%, #c8102e 50%, #ffffff 50%, #ffffff 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L60,35 L85,35 L65,55 L73,80 L50,60 L27,80 L35,55 L15,35 L40,35 Z" fill="%23ffffff" opacity="0.08"/></svg>');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-position: center;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: -1;
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 50px 20px;
+  background: linear-gradient(90deg, #c8102e 0%, #c8102e 50%, #ffffff 50%, #ffffff 100%);
+  color: white;
+  animation: slideDown 0.6s ease;
+  border-bottom: 4px solid #003087;
+  position: relative;
+}
+.app-title {
+  font-size: 3em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 50%, #c8102e 50%, #c8102e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.app-subtitle {
+  font-size: 1.2em;
+  opacity: 0.95;
+  font-weight: 300;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  color: #003087;
+  font-weight: 600;
+}
+
+/* ===== LOGO IMAGE ===== */
+.logo-image {
+  position: absolute;
+  top: -20px;
+  right: 80px;
+  height: 280px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+  border-radius: 0;
+  opacity: 0.95;
+}
+
+/* ===== HAMBURGER MENU ===== */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 20px; left: 20px;
+  z-index: 1000;
+  width: 40px; height: 40px;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+.menu-toggle:hover { background: var(--primary-dark); transform: scale(1.1); }
+.menu-toggle span { width: 25px; height: 3px; background: white; border-radius: 2px; transition: var(--transition); }
+.menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+.menu-close {
+  display: none;
+  position: absolute;
+  top: 15px; right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: var(--text-dark);
+  z-index: 10;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-container {
+  display: grid;
+  grid-template-columns: 320px 1.5fr 340px;
+  gap: 30px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+.control-panel, .preview-section, .saved-designs-panel { animation: fadeInUp 0.6s ease; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-white);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+  transition: var(--transition);
+  position: relative;
+}
+.card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.card h2 { font-size:1.5em; margin-bottom:20px; color:var(--text-dark); border-bottom:3px solid var(--primary-color); padding-bottom:12px; }
+.card h3 { font-size:1.1em; margin-bottom:16px; color:var(--text-dark); font-weight:600; }
+
+/* ===== EQUIPACIONES ===== */
+.equipment-section { padding: 20px; }
+.equipment-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.equipment-btn {
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-white);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9em;
+  transition: var(--transition);
+  color: var(--text-dark);
+}
+.equipment-btn:hover { border-color: var(--primary-color); color: var(--primary-color); transform: translateY(-2px); }
+.equipment-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: var(--shadow-md); }
+.btn-label { display: block; font-size: 0.95em; }
+
+/* ===== FORMULARIOS ===== */
+.form-group { margin-bottom: 16px; }
+.form-group label { display:block; margin-bottom:8px; font-weight:600; color:var(--text-dark); font-size:0.95em; }
+.input-field,
+.form-group input[type="color"],
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-family: inherit;
+  transition: var(--transition);
+}
+.input-field:focus,
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+.form-group input[type="color"] { height:45px; cursor:pointer; padding:3px; }
+.form-group select {
+  cursor: pointer;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+}
+
+/* ===== SLIDER ===== */
+.slider { width:100%; height:6px; border-radius:3px; background:var(--border-color); outline:none; -webkit-appearance:none; appearance:none; }
+.slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:18px; height:18px; border-radius:50%; background:var(--primary-color); cursor:pointer; transition:var(--transition); }
+.slider::-webkit-slider-thumb:hover { background:var(--primary-dark); transform:scale(1.2); }
+.slider::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:var(--primary-color); cursor:pointer; border:none; transition:var(--transition); }
+
+/* ===== ACORDEÓN ===== */
+.accordion-section { padding: 0; }
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  padding: 16px 24px;
+  font-size: 1.1em;
+  margin-bottom: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+  border-bottom: 3px solid var(--primary-color);
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+}
+
+.accordion-header:hover {
+  background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+  padding-left: 28px;
+}
+
+.accordion-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.9em;
+}
+
+.accordion-header.active .accordion-icon {
+  transform: rotate(90deg);
+}
+
+.accordion-content {
+  padding: 24px;
+  background: var(--bg-white);
+  max-height: 1000px;
+  overflow: hidden;
+  opacity: 1;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-content.hidden {
+  max-height: 0;
+  padding: 0 24px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.accordion-section:last-child .accordion-content {
+  border-bottom: none;
+}
+
+.btn-small {
+  flex:1; padding:8px 12px; font-size:0.85em;
+  border:2px solid var(--primary-color);
+  background:white; color:var(--primary-color);
+  border-radius:8px; cursor:pointer; font-weight:600;
+  transition:var(--transition);
+}
+.btn-small:hover { background:var(--primary-color); color:white; transform:translateY(-2px); }
+.rotation-info { font-size:0.8em; color:var(--text-light); font-style:italic; text-align:center; margin:0; }
+
+/* ===== BOTONES ===== */
+.actions-section { display:flex; flex-direction:column; gap:12px; }
+.btn { padding:14px 20px; border:none; border-radius:10px; font-size:1em; font-weight:600; cursor:pointer; transition:var(--transition); text-align:center; font-family:inherit; }
+.btn:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.btn:active { transform:translateY(0); }
+.btn-primary { background:var(--primary-color); color:white; }
+.btn-primary:hover { background:var(--primary-dark); }
+.btn-secondary { background:var(--secondary-color); color:white; }
+.btn-secondary:hover { background:#38a169; }
+.btn-outline { background:transparent; color:var(--primary-color); border:2px solid var(--primary-color); }
+.btn-outline:hover { background:var(--primary-color); color:white; }
+.btn-danger { background:var(--danger-color); color:white; }
+.btn-danger:hover { background:#e53e3e; }
+
+/* ===== PREVIEW SECTION ===== */
+.preview-section { display:flex; flex-direction:column; justify-content:center; }
+.shirt-showcase { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:750px; perspective:1000px; }
+.shirt-showcase h2 { width:100%; }
+.shirt-container { display:flex; justify-content:center; align-items:center; min-height:700px; width:100%; perspective:1200px; }
+
+/* ===== WRAPPER 3D ===== */
+.shirt-3d-wrapper {
+  position: relative;
+  width: 420px;
+  height: 500px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== CAMISETA — contenedor principal ===== */
+.shirt {
+  position: relative;
+  width: 340px;
+  height: 420px;
+  transform-style: preserve-3d;
+}
+
+.shirt-front,
+.shirt-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.shirt-back {
+  transform: rotateY(180deg);
+}
+
+/* ===== CUERPO DE LA CAMISETA ===== */
+.shirt-body {
+  position: absolute;
+  top: 18px;
+  left: 28px;
+  width: 284px;
+  height: 392px;
+  background-color: var(--shirt-main);
+  border-radius: 4px 4px 20px 20px;
+  overflow: hidden;
+
+  /* Volumen lateral */
+  box-shadow:
+    inset -14px 0 28px rgba(0,0,0,0.10),
+    inset  14px 0 28px rgba(0,0,0,0.06),
+    inset 0 -20px 32px rgba(0,0,0,0.08),
+    inset 0  10px 20px rgba(255,255,255,0.06);
+}
+
+/* Pliegues de tejido sobre el cuerpo */
+.shirt-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,
+      transparent 21%, rgba(0,0,0,0.03) 23%, transparent 26%,
+      transparent 47%, rgba(0,0,0,0.025) 49%, transparent 52%,
+      transparent 72%, rgba(0,0,0,0.03) 74%, transparent 77%
+    );
+  pointer-events: none;
+}
+
+/* Micro-textura tejido deportivo */
+.shirt-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0px, rgba(0,0,0,0.018) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+}
+
+/* ===== SOMBRAS AXILA ===== */
+.axil-shadow {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 2;
+}
+.axil-shadow.left  { left: 0;  background: linear-gradient(135deg, rgba(0,0,0,0.10) 0%, transparent 70%); }
+.axil-shadow.right { right: 0; background: linear-gradient(225deg, rgba(0,0,0,0.10) 0%, transparent 70%); }
+
+/* ===== MANGAS ===== */
+.sleeve {
+  position: absolute;
+  top: 18px;
+  width: 50px;
+  height: 126px;
+  background-color: var(--shirt-sleeve);
+  overflow: hidden;
+
+  /* Volumen manga */
+  box-shadow:
+    inset 0  8px 16px rgba(0,0,0,0.12),
+    inset 0 -6px 14px rgba(0,0,0,0.10);
+}
+
+/* Pliegue interno manga */
+.sleeve::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(255,255,255,0.07) 0%,
+      transparent 40%,
+      rgba(0,0,0,0.08) 100%
+    );
+  pointer-events: none;
+}
+
+/* Micro-textura manga */
+.sleeve::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+}
+
+.sleeve.left {
+  left: 0;
+  border-radius: 14px 2px 14px 16px;
+  transform: rotate(7deg);
+  transform-origin: top right;
+  box-shadow:
+    inset -6px 0 14px rgba(0,0,0,0.12),
+    inset  0  8px 12px rgba(0,0,0,0.08);
+}
+.sleeve.right {
+  right: 0;
+  border-radius: 2px 14px 16px 14px;
+  transform: rotate(-7deg);
+  transform-origin: top left;
+  box-shadow:
+    inset  6px 0 14px rgba(0,0,0,0.12),
+    inset  0  8px 12px rgba(0,0,0,0.08);
+}
+
+/* Manga larga */
+.sleeves-container.long .sleeve { height: 250px; }
+
+/* ===== DOBLADILLO MANGA ===== */
+.sleeve-cuff {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-color: var(--shirt-accent);
+  border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
+}
+
+/* ===== CUELLO EN V CON SOLAPAS (FRENTE) ===== */
+.collar {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 20px;
+  background-color: var(--shirt-collar);
+  border-radius: 45px 45px 0 0;
+  z-index: 6;
+  box-shadow:
+    inset 0 3px 8px rgba(0,0,0,0.18),
+    0 2px 6px rgba(0,0,0,0.12);
+  overflow: visible;
+}
+
+/* Ribete interior del collar */
+.collar::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 13px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 35px 35px 0 0;
+  border-bottom: none;
+  pointer-events: none;
+}
+
+/* ─ Solapas del cuello en V ─ */
+.collar-flap {
+  position: absolute;
+  bottom: -20px;
+  width: 45px;
+  height: 22px;
+  background-color: var(--shirt-collar);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.collar-flap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+}
+
+.collar-flap.left {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform-origin: top right;
+}
+.collar-flap.right {
+  right: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transform-origin: top left;
+}
+
+/* ===== CUELLO TRASERO (redondo, bajo) ===== */
+.collar-back {
+  width: 80px;
+  height: 14px;
+  border-radius: 40px 40px 0 0;
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,0.14),
+    0 1px 4px rgba(0,0,0,0.10);
+  overflow: hidden;
+}
+.collar-back::before {
+  width: 60px;
+  height: 9px;
+}
+/* Sin solapas en la parte trasera */
+.shirt-back .collar-flap { display: none; }
+
+/* ===== DOBLADILLO INFERIOR ===== */
+.shirt-hem {
+  position: absolute;
+  bottom: 0;
+  left: 28px;
+  width: 284px;
+  height: 11px;
+  background-color: var(--shirt-accent);
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.10);
+}
+
+/* ===== COSTURA CENTRAL ===== */
+.shirt-body .fabric-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background-image:
+    /* Costura central pespunteada */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px, transparent 3px,
+      rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 5px,
+      transparent 5px, transparent 8px
+    );
+  background-size: 1px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ===== FRANJAS ===== */
+.stripes-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stripe {
+  position: absolute;
+  background: #ffffff;
+  opacity: 0.82;
+  transition: background 0.3s ease;
+}
+
+/* ===== ESCUDO Y LOGOS ===== */
+.badge-container {
+  position: absolute;
+  left: 28px; top: 42px;
+  width: 70px; height: 70px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.badge-image { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+.nike-container {
+  position: absolute;
+  right: 28px; top: 50px;
+  width: 90px; height: 65px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.nike-image { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+/* ===== PATROCINADORES ===== */
+.sponsor-container-front {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  text-align: center;
+  z-index: 4;
+}
+.sponsor-text-front {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  background: rgba(0,0,0,0.14);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+  transform-origin: center center;
+}
+
+.sponsor-container-back {
+  position: absolute;
+  bottom: 22px; left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  text-align: center;
+  z-index: 4;
+}
+.sponsor-text-back {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  padding: 5px 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 5px;
+  background: rgba(0,0,0,0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.sponsor-image-front {
+  max-width: 100%;
+  max-height: 55px;
+  object-fit: contain;
+  transform-origin: center center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  display: block;
+  margin: 0 auto;
+}
+
+.sponsor-image-back {
+  max-width: 100%;
+  max-height: 45px;
+  object-fit: contain;
+  transform-origin: center center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== INFO JUGADOR (ESPALDA) ===== */
+.player-info-back {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 4;
+  padding-top: 36px;
+}
+.player-name-back {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  font-family: 'Arial', sans-serif;
+  margin-bottom: 16px;
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 5;
+}
+.player-number-back {
+  font-size: 6em;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+  line-height: 1;
+  font-family: 'Arial Black', sans-serif;
+  letter-spacing: -3px;
+  transition: color 0.3s ease;
+}
+
+/* ===== DISEÑOS GUARDADOS ===== */
+.design-gallery { display:grid; grid-template-columns:1fr; gap:16px; max-height:600px; overflow-y:auto; padding-right:8px; }
+.design-gallery::-webkit-scrollbar { width:8px; }
+.design-gallery::-webkit-scrollbar-track { background:var(--bg-light); border-radius:10px; }
+.design-gallery::-webkit-scrollbar-thumb { background:var(--primary-color); border-radius:10px; }
+
+.design-item {
+  background: linear-gradient(135deg, var(--bg-light) 0%, #e6e8f1 100%);
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  transition: var(--transition);
+  animation: slideInRight 0.4s ease;
+}
+.design-item:hover { border-color:var(--primary-color); box-shadow:0 0 0 3px rgba(102,126,234,0.1); transform:translateX(4px); }
+.design-item-header { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+.design-preview-mini { width:60px; height:70px; border-radius:8px; overflow:hidden; position:relative; flex-shrink:0; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+.design-item-info { flex:1; }
+.design-item-name { font-weight:600; color:var(--text-dark); font-size:0.95em; margin-bottom:4px; }
+.design-item-meta { font-size:0.8em; color:var(--text-light); display:flex; gap:8px; align-items:center; }
+.equipment-tag { display:inline-block; background:var(--primary-color); color:white; padding:2px 8px; border-radius:4px; font-size:0.75em; font-weight:600; }
+.design-item-actions { display:flex; gap:6px; padding-top:12px; border-top:1px solid var(--border-color); }
+.btn-action { flex:1; padding:6px 8px; font-size:0.8em; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:var(--transition); }
+.btn-load { background:var(--primary-color); color:white; }
+.btn-load:hover { background:var(--primary-dark); }
+.btn-edit { background:#ecc94b; color:#744210; }
+.btn-edit:hover { background:#d6a504; }
+.btn-delete { background:var(--danger-color); color:white; }
+.btn-delete:hover { background:#e53e3e; }
+.empty-state { text-align:center; padding:40px 20px; color:var(--text-light); }
+.empty-state-icon { font-size:3em; margin-bottom:10px; }
+
+/* ===== ANIMACIONES ===== */
+@keyframes slideDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInUp  { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:translateY(0); } }
+@keyframes slideInRight { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+
+/* ===== DECORACIONES DE FONDO ===== */
+.decoration-bottom-left {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.decoration-bottom-right {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.decoration-top-right {
+  position: fixed;
+  top: 100px;
+  right: 140px;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.decoration-img {
+  max-width: 250px;
+  max-height: 250px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.decoration-img-large {
+  max-width: 350px;
+  max-height: 350px;
+}
+
+.panel-decoration {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.panel-decoration img {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  border-radius: 12px;
+}
+
+.forza-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.forza-header h2 {
+  margin: 0;
+  flex: 1;
+}
+
+.forza-header img {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.decoration-top-left {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.decoration-top-left img {
+  max-width: 400px;
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1400px) {
+  .main-container { grid-template-columns:1fr 1fr; gap:20px; }
+  .saved-designs-panel { grid-column:1 / -1; }
+  .design-gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:16px; max-height:none; }
+}
+
+@media (max-width: 900px) {
+  .main-container { grid-template-columns:1fr; gap:20px; }
+  .app-title { font-size:2em; }
+  .shirt { width:260px; height:320px; }
+  .shirt-body { left:22px; width:216px; height:298px; }
+  .shirt-hem { left:22px; width:216px; }
+  .shirt-3d-wrapper { width:340px; height:400px; }
+  .shirt-showcase { min-height:600px; }
+  .shirt-container { min-height:500px; }
+  .equipment-buttons { grid-template-columns:1fr; }
+  .menu-toggle { display:flex; }
+  .control-panel {
+    position:fixed; left:0; top:0;
+    width:100%; max-width:350px; height:100vh;
+    background:white; z-index:999;
+    overflow-y:auto; padding-top:60px;
+    transform:translateX(-100%);
+    transition:transform 0.3s ease;
+    box-shadow:2px 0 10px rgba(0,0,0,0.1);
+  }
+  .control-panel.active { transform:translateX(0); }
+  .menu-close { display:block; }
+}
+
+@media (max-width: 600px) {
+  body { padding:10px; }
+  .header { margin-bottom:20px; padding:20px 10px; }
+  .app-title { font-size:1.5em; }
+  .app-subtitle { font-size:0.95em; }
+  .main-container { grid-template-columns:1fr; gap:15px; }
+  .card { padding:16px; margin-bottom:16px; }
+  .card h2 { font-size:1.2em; margin-bottom:12px; }
+  .card h3 { font-size:0.95em; }
+  .shirt { width:200px; height:250px; }
+  .shirt-body { left:18px; width:164px; height:228px; }
+  .shirt-hem { left:18px; width:164px; }
+  .shirt-3d-wrapper { width:260px; height:320px; }
+  .design-gallery { grid-template-columns:1fr; }
+  .equipment-buttons { grid-template-columns:1fr 1fr; }
+  .actions-section { flex-direction:column; }
+  .btn { padding:12px; font-size:0.95em; }
+  .shirt-showcase { min-height:400px; }
+  .shirt-container { min-height:400px; }
+}
